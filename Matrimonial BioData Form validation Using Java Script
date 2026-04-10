@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matrimonial Biodata Form</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        .error { color: red; font-size: 14px; }
+        input, select { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Matrimonial Biodata Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Full Name: <br>
+    <input type="text" id="name"><br>
+
+    Age: <br>
+    <input type="number" id="age"><br>
+
+    Gender: <br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female <br><br>
+
+    Email: <br>
+    <input type="text" id="email"><br>
+
+    Phone: <br>
+    <input type="text" id="phone"><br>
+
+    Religion: <br>
+    <select id="religion">
+        <option value="">Select</option>
+        <option>Islam</option>
+        <option>Hindu</option>
+        <option>Christian</option>
+        <option>Buddhist</option>
+    </select><br>
+
+    Marital Status: <br>
+    <select id="status">
+        <option value="">Select</option>
+        <option>Single</option>
+        <option>Divorced</option>
+        <option>Widowed</option>
+    </select><br>
+
+    Height (cm): <br>
+    <input type="number" id="height"><br>
+
+    <input type="submit" value="Submit">
+
+    <p id="errorMsg" class="error"></p>
+
+</form>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let religion = document.getElementById("religion").value;
+    let status = document.getElementById("status").value;
+    let height = document.getElementById("height").value;
+    let gender = document.getElementsByName("gender");
+
+    let errorMsg = document.getElementById("errorMsg");
+    errorMsg.innerHTML = "";
+
+    // Name
+    if (name === "") {
+        errorMsg.innerHTML = "Name is required";
+        return false;
+    }
+
+    // Age
+    if (age === "" || age < 18 || age > 60) {
+        errorMsg.innerHTML = "Age must be between 18 and 60";
+        return false;
+    }
+
+    // Gender
+    let selected = false;
+    for (let i = 0; i < gender.length; i++) {
+        if (gender[i].checked) {
+            selected = true;
+            break;
+        }
+    }
+    if (!selected) {
+        errorMsg.innerHTML = "Please select gender";
+        return false;
+    }
+
+    // Email
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+        errorMsg.innerHTML = "Invalid email";
+        return false;
+    }
+
+    // Phone (BD format)
+    let phonePattern = /^01[0-9]{9}$/;
+    if (!phonePattern.test(phone)) {
+        errorMsg.innerHTML = "Invalid phone (11 digits)";
+        return false;
+    }
+
+    // Dropdowns
+    if (religion === "") {
+        errorMsg.innerHTML = "Select religion";
+        return false;
+    }
+
+    if (status === "") {
+        errorMsg.innerHTML = "Select marital status";
+        return false;
+    }
+
+    // Height
+    if (height === "" || height < 100 || height > 250) {
+        errorMsg.innerHTML = "Height must be 100–250 cm";
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
